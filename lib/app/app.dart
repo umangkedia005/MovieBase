@@ -48,8 +48,7 @@ import '../domain/usecases/watch_bookmark_status_usecase.dart';
     LazySingleton(classType: DialogService),
     LazySingleton(classType: BottomSheetService),
     LazySingleton(classType: SnackbarService),
-    LazySingleton(classType: DeepLinkService),
-    LazySingleton(classType: ShareService),
+
   ],
 )
 class App {}
@@ -58,43 +57,53 @@ class App {}
 Future<void> setupDependencies() async {
   // Database
   final isarService = IsarService.instance;
-  
+
   // Network
   final dio = ApiClient.createDio();
   final apiService = TmdbApiService(dio);
-  
+
   // Data Sources
   final remoteDataSource = RemoteDataSource(apiService);
   final localDataSource = LocalDataSource(isarService);
-  
+
   // Repository
-  final movieRepository = MovieRepositoryImpl(remoteDataSource, localDataSource);
-  
+  final movieRepository =
+      MovieRepositoryImpl(remoteDataSource, localDataSource);
+
   // Register manually
   locator.registerLazySingleton<IsarService>(() => isarService);
   locator.registerLazySingleton<TmdbApiService>(() => apiService);
   locator.registerLazySingleton<RemoteDataSource>(() => remoteDataSource);
   locator.registerLazySingleton<LocalDataSource>(() => localDataSource);
   locator.registerLazySingleton<MovieRepository>(() => movieRepository);
-  
-  // Deep Link Service
+
+// Deep Link Service
   final deepLinkService = DeepLinkService(locator<NavigationService>());
   locator.registerLazySingleton<DeepLinkService>(() => deepLinkService);
-  
-  // Share Service
+
+// Share Service
   final shareService = ShareService(deepLinkService);
   locator.registerLazySingleton<ShareService>(() => shareService);
-  
-  // Use Cases
-  locator.registerLazySingleton<GetTrendingMoviesUseCase>(() => GetTrendingMoviesUseCase(movieRepository));
-  locator.registerLazySingleton<GetNowPlayingMoviesUseCase>(() => GetNowPlayingMoviesUseCase(movieRepository));
-  locator.registerLazySingleton<GetMovieDetailsUseCase>(() => GetMovieDetailsUseCase(movieRepository));
-  locator.registerLazySingleton<SearchMoviesUseCase>(() => SearchMoviesUseCase(movieRepository));
-  locator.registerLazySingleton<BookmarkMovieUseCase>(() => BookmarkMovieUseCase(movieRepository));
-  locator.registerLazySingleton<RemoveBookmarkUseCase>(() => RemoveBookmarkUseCase(movieRepository));
-  locator.registerLazySingleton<GetBookmarkedMoviesUseCase>(() => GetBookmarkedMoviesUseCase(movieRepository));
-  locator.registerLazySingleton<CheckBookmarkStatusUseCase>(() => CheckBookmarkStatusUseCase(movieRepository));
-  locator.registerLazySingleton<WatchBookmarkedMoviesUseCase>(() => WatchBookmarkedMoviesUseCase(movieRepository));
-  locator.registerLazySingleton<WatchBookmarkStatusUseCase>(() => WatchBookmarkStatusUseCase(movieRepository));
-}
 
+  // Use Cases
+  locator.registerLazySingleton<GetTrendingMoviesUseCase>(
+      () => GetTrendingMoviesUseCase(movieRepository));
+  locator.registerLazySingleton<GetNowPlayingMoviesUseCase>(
+      () => GetNowPlayingMoviesUseCase(movieRepository));
+  locator.registerLazySingleton<GetMovieDetailsUseCase>(
+      () => GetMovieDetailsUseCase(movieRepository));
+  locator.registerLazySingleton<SearchMoviesUseCase>(
+      () => SearchMoviesUseCase(movieRepository));
+  locator.registerLazySingleton<BookmarkMovieUseCase>(
+      () => BookmarkMovieUseCase(movieRepository));
+  locator.registerLazySingleton<RemoveBookmarkUseCase>(
+      () => RemoveBookmarkUseCase(movieRepository));
+  locator.registerLazySingleton<GetBookmarkedMoviesUseCase>(
+      () => GetBookmarkedMoviesUseCase(movieRepository));
+  locator.registerLazySingleton<CheckBookmarkStatusUseCase>(
+      () => CheckBookmarkStatusUseCase(movieRepository));
+  locator.registerLazySingleton<WatchBookmarkedMoviesUseCase>(
+      () => WatchBookmarkedMoviesUseCase(movieRepository));
+  locator.registerLazySingleton<WatchBookmarkStatusUseCase>(
+      () => WatchBookmarkStatusUseCase(movieRepository));
+}

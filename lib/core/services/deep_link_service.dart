@@ -1,11 +1,12 @@
 import 'dart:async';
+import 'package:movie_base/app/app.router.dart';
 import 'package:stacked/stacked.dart';
 import 'package:uni_links/uni_links.dart';
 import 'package:stacked_services/stacked_services.dart';
 import '../../ui/views/movie_details/movie_details_view.dart';
 import '../../ui/views/search/search_view.dart';
 import '../../ui/views/bookmarks/bookmarks_view.dart';
-import '../../app/app.router.dart';
+
 
 class DeepLinkService with ListenableServiceMixin {
   final NavigationService _navigationService;

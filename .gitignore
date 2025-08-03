@@ -89,8 +89,7 @@ coverage/
 .env.local
 .env.production
 
-# API Keys (security)
-lib/core/constants/api_constants.dart
+
 
 # Database files
 *.isar
